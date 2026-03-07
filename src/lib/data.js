@@ -651,43 +651,106 @@ export const articles = [
         author: "TEE Education",
         category: "Кибер аюулгүй байдал",
         publishedAt: "2026-02-15",
-        readingTime: "2 мин"
-    }
+        readingTime: "2 мин",
+        tags: ["cyber-security"]
+    },
+    { id: "a6", slug: "what-is-python", title: "Python гэж юу вэ?", excerpt: "Python програмчлалын хэлний тухай суурь мэдлэг.", content: "<h2>Python</h2><p>Python бол хамгийн алдартай програмчлалын хэлүүдийн нэг юм.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-02-12", readingTime: "2 мин", tags: ["software"] },
+    { id: "a7", slug: "intro-to-robotics", title: "Роботик гэж юу вэ?", excerpt: "Роботикийн салбарын тухай танилцуулга.", content: "<h2>Роботик</h2><p>Роботик нь инженерчлэл, электроник, програмчлалыг нэгтгэсэн салбар юм.</p>", author: "TEE Education", category: "Роботик", publishedAt: "2026-02-10", readingTime: "2 мин", tags: ["robotic"] },
+    { id: "a8", slug: "ai-intro", title: "Хиймэл оюун ухаан гэж юу вэ?", excerpt: "AI-ийн суурь ойлголт, түүний хэрэглээ.", content: "<h2>AI</h2><p>Хиймэл оюун ухаан нь машинд хүний оюун ухааны чадварыг олгох технологи юм.</p>", author: "TEE Education", category: "AI", publishedAt: "2026-02-08", readingTime: "3 мин", tags: ["ai"] },
+    { id: "a9", slug: "scratch-basics", title: "Scratch програмчлалын суурь", excerpt: "Scratch ашиглан програмчлал сурах.", content: "<h2>Scratch</h2><p>Scratch бол визуал програмчлалын хэл юм.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-02-06", readingTime: "2 мин", tags: ["software"] },
+    { id: "a10", slug: "web-development", title: "Вэб хөгжүүлэлтийн суурь", excerpt: "HTML, CSS, JavaScript ашиглан вэбсайт хийх.", content: "<h2>Вэб хөгжүүлэлт</h2><p>Вэб хөгжүүлэлт бол орчин үеийн хамгийн чухал ур чадваруудын нэг юм.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-02-04", readingTime: "3 мин", tags: ["software"] },
+    { id: "a11", slug: "arduino-projects", title: "Arduino төслүүд", excerpt: "Arduino ашиглан хийж болох сонирхолтой төслүүд.", content: "<h2>Arduino</h2><p>Arduino бол электроник прототип хийх платформ юм.</p>", author: "TEE Education", category: "Роботик", publishedAt: "2026-02-02", readingTime: "3 мин", tags: ["robotic"] },
+    { id: "a12", slug: "cyber-safety-kids", title: "Хүүхдийн кибер аюулгүй байдал", excerpt: "Хүүхдүүдийг онлайн орчинд хэрхэн хамгаалах вэ?", content: "<h2>Кибер аюулгүй байдал</h2><p>Хүүхдүүд интернэт ашиглах үедээ аюулгүй байх нь маш чухал.</p>", author: "TEE Education", category: "Кибер аюулгүй байдал", publishedAt: "2026-01-30", readingTime: "2 мин", tags: ["cyber-security"] },
+    { id: "a13", slug: "machine-learning", title: "Machine Learning гэж юу вэ?", excerpt: "Машин сургалтын суурь ойлголт.", content: "<h2>Machine Learning</h2><p>Машин сургалт нь AI-ийн нэг салбар юм.</p>", author: "TEE Education", category: "AI", publishedAt: "2026-01-28", readingTime: "3 мин", tags: ["ai"] },
+    { id: "a14", slug: "unity-game-dev", title: "Unity тоглоом хөгжүүлэлт", excerpt: "Unity engine ашиглан тоглоом хийх.", content: "<h2>Unity</h2><p>Unity бол дэлхийн хамгийн алдартай тоглоомын engine юм.</p>", author: "TEE Education", category: "Тоглоом хөгжүүлэлт", publishedAt: "2026-01-25", readingTime: "3 мин", tags: ["software"] },
+    { id: "a15", slug: "iot-basics", title: "IoT гэж юу вэ?", excerpt: "Юмсын интернетийн суурь ойлголт.", content: "<h2>IoT</h2><p>IoT буюу юмсын интернет нь эд зүйлсийг интернетэд холбох технологи юм.</p>", author: "TEE Education", category: "Роботик", publishedAt: "2026-01-22", readingTime: "2 мин", tags: ["robotic"] },
+    { id: "a16", slug: "flutter-mobile", title: "Flutter гар утасны апп", excerpt: "Flutter ашиглан гар утасны апп хийх.", content: "<h2>Flutter</h2><p>Flutter бол Google-ийн бүтээсэн cross-platform framework юм.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-01-20", readingTime: "3 мин", tags: ["software"] },
+    { id: "a17", slug: "phishing-attacks", title: "Фишинг халдлагаас хэрхэн хамгаалах вэ?", excerpt: "Фишинг халдлагын тухай мэдэх ёстой зүйлс.", content: "<h2>Фишинг</h2><p>Фишинг бол кибер гэмт хэргийн хамгийн түгээмэл хэлбэр юм.</p>", author: "TEE Education", category: "Кибер аюулгүй байдал", publishedAt: "2026-01-18", readingTime: "2 мин", tags: ["cyber-security"] },
+    { id: "a18", slug: "neural-networks", title: "Neural Network гэж юу вэ?", excerpt: "Мэдрэлийн сүлжээний суурь ойлголт.", content: "<h2>Neural Network</h2><p>Мэдрэлийн сүлжээ нь тархины бүтцийг загварчилсан AI систем юм.</p>", author: "TEE Education", category: "AI", publishedAt: "2026-01-15", readingTime: "3 мин", tags: ["ai"] },
+    { id: "a19", slug: "3d-modeling", title: "3D загварчлалын суурь", excerpt: "Blender ашиглан 3D загварчлал хийх.", content: "<h2>3D загварчлал</h2><p>3D загварчлал нь тоглоом, анимэйшн, архитектурт өргөн ашиглагддаг.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-01-12", readingTime: "3 мин", tags: ["software"] },
+    { id: "a20", slug: "password-security", title: "Нууц үгийн аюулгүй байдал", excerpt: "Хүчтэй нууц үг хэрхэн үүсгэх вэ?", content: "<h2>Нууц үг</h2><p>Хүчтэй нууц үг нь таны онлайн аюулгүй байдлын суурь юм.</p>", author: "TEE Education", category: "Кибер аюулгүй байдал", publishedAt: "2026-01-10", readingTime: "2 мин", tags: ["cyber-security"] },
+    { id: "a21", slug: "drone-programming", title: "Дрон програмчлал", excerpt: "Дроныг програмчлах суурь мэдлэг.", content: "<h2>Дрон</h2><p>Дрон програмчлал нь роботикийн сонирхолтой салбар юм.</p>", author: "TEE Education", category: "Роботик", publishedAt: "2026-01-08", readingTime: "2 мин", tags: ["robotic"] },
+    { id: "a22", slug: "chatgpt-education", title: "ChatGPT боловсролд", excerpt: "ChatGPT-г боловсролд хэрхэн ашиглах вэ?", content: "<h2>ChatGPT</h2><p>ChatGPT нь суралцахад маш хүчирхэг хэрэгсэл юм.</p>", author: "TEE Education", category: "AI", publishedAt: "2026-01-05", readingTime: "3 мин", tags: ["ai"] },
+    { id: "a23", slug: "html-css-tips", title: "HTML/CSS зөвлөмжүүд", excerpt: "Вэб хөгжүүлэлтийн ашигтай зөвлөмжүүд.", content: "<h2>HTML/CSS</h2><p>Вэб хөгжүүлэлтэд ашиглах хэрэгтэй зөвлөмжүүд.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2026-01-03", readingTime: "2 мин", tags: ["software"] },
+    { id: "a24", slug: "figma-design", title: "Figma дизайн хэрэгсэл", excerpt: "Figma ашиглан UI/UX дизайн хийх.", content: "<h2>Figma</h2><p>Figma бол хамгийн алдартай UI дизайн хэрэгсэл юм.</p>", author: "TEE Education", category: "Програмчлал", publishedAt: "2025-12-30", readingTime: "2 мин", tags: ["software"] },
+    { id: "a25", slug: "sensor-projects", title: "Сенсор ашигласан төслүүд", excerpt: "Arduino сенсор ашиглан төсөл хийх.", content: "<h2>Сенсор</h2><p>Сенсорууд нь физик ертөнцийг дижитал өгөгдөл болгон хувиргадаг.</p>", author: "TEE Education", category: "Роботик", publishedAt: "2025-12-28", readingTime: "3 мин", tags: ["robotic"] },
+    { id: "a26", slug: "vpn-explained", title: "VPN гэж юу вэ?", excerpt: "VPN хэрхэн ажилладаг, яагаад хэрэгтэй вэ?", content: "<h2>VPN</h2><p>VPN нь таны интернет холболтыг шифрлэдэг технологи юм.</p>", author: "TEE Education", category: "Кибер аюулгүй байдал", publishedAt: "2025-12-25", readingTime: "2 мин", tags: ["cyber-security"] },
+    { id: "a27", slug: "computer-vision", title: "Computer Vision", excerpt: "Компьютерийн харааны технологийн тухай.", content: "<h2>Computer Vision</h2><p>Computer Vision нь AI-ийн тусламжтай зургийг ойлгох технологи юм.</p>", author: "TEE Education", category: "AI", publishedAt: "2025-12-22", readingTime: "3 мин", tags: ["ai"] }
 ];
 
+// Add tags to original articles
+articles[0].tags = ["ai"];
+articles[1].tags = ["software"];
+articles[2].tags = ["software"];
+articles[3].tags = ["software"];
+
 export const testimonials = [
-    {
-        name: "Б. Батбаяр",
-        role: "Эцэг, 7-р ангийн сурагчийн",
-        text: "Хүүхэд маань TEE-д 2 жил суралцсанаас хойш технологид маш их сонирхолтой болсон. Одоо өөрийн вебсайт хийж чаддаг болсон.",
-        rating: 5
-    },
-    {
-        name: "Д. Сарангэрэл",
-        role: "Ээж, 5-р ангийн сурагчийн",
-        text: "Scratch програмчлал сурснаас хойш хүүхэд маань логик сэтгэлгээ маш их хөгжсөн. Математикийн хичээлд ч илүү сайн болсон.",
-        rating: 5
-    },
-    {
-        name: "Э. Тэмүүлэн",
-        role: "6-р ангийн сурагч",
-        text: "Би TEE-д Arduino робот хийж сурсан. Маш сонирхолтой! Ирээдүйд робот инженер болмоор байна.",
-        rating: 5
-    },
-    {
-        name: "О. Номин",
-        role: "Ээж, 3-р ангийн сурагчийн",
-        text: "Бага ангиас эхлэн технологийн суурийг тавьж байгаа нь маш чухал. TEE-ийн хөтөлбөр нь олон улсын стандартад нийцсэн.",
-        rating: 5
-    }
+    { name: "Б. Батбаяр", role: "Эцэг, 7-р ангийн сурагчийн", text: "Хүүхэд маань TEE-д 2 жил суралцсанаас хойш технологид маш их сонирхолтой болсон. Одоо өөрийн вебсайт хийж чаддаг болсон.", rating: 5, avatarColor: "#58B47C" },
+    { name: "Д. Сарангэрэл", role: "Ээж, 5-р ангийн сурагчийн", text: "Scratch програмчлал сурснаас хойш хүүхэд маань логик сэтгэлгээ маш их хөгжсөн. Математикийн хичээлд ч илүү сайн болсон.", rating: 5, avatarColor: "#00A3E0" },
+    { name: "Э. Тэмүүлэн", role: "6-р ангийн сурагч", text: "Би TEE-д Arduino робот хийж сурсан. Маш сонирхолтой! Ирээдүйд робот инженер болмоор байна.", rating: 5, avatarColor: "#F26522" },
+    { name: "О. Номин", role: "Ээж, 3-р ангийн сурагчийн", text: "Бага ангиас эхлэн технологийн суурийг тавьж байгаа нь маш чухал. TEE-ийн хөтөлбөр нь олон улсын стандартад нийцсэн.", rating: 5, avatarColor: "#FEC42C" },
+    { name: "А. Анужин", role: "8-р ангийн сурагч", text: "TEE-д Python сурснаас хойш тоглоом хөгжүүлж чаддаг болсон. Маш их зүйл сурлаа!", rating: 5, avatarColor: "#9B59B6" },
+    { name: "Г. Ганбат", role: "Аав, 4-р ангийн сурагчийн", text: "Хүүхэд маань компьютерийн өмнө зөвхөн тоглоом тоглодог байсан. Одоо өөрөө тоглоом бүтээдэг болсон.", rating: 5, avatarColor: "#E74C3C" },
+    { name: "Б. Солонго", role: "9-р ангийн сурагч", text: "Вэб хөгжүүлэлт сурснаас хойш ирээдүйн мэргэжлээ олсон юм шиг санагддаг. TEE-д баярлалаа!", rating: 5, avatarColor: "#3498DB" },
+    { name: "Т. Энхжин", role: "Ээж, 6-р ангийн сурагчийн", text: "Хүүхэд маань кибер аюулгүй байдлын талаар маш сайн мэдлэгтэй болсон. Интернэтэд илүү аюулгүй болсон.", rating: 5, avatarColor: "#2C3E50" }
+];
+
+export const locations = [
+    { id: "gem-castle", name: "Gem Castle салбар - СУИС-ийн урд", address: "СБД, 6-р хороо, СУИС-ийн урд Gem Castle 15 давхарт 1501 тоот", lat: 47.9184, lng: 106.9177 },
+    { id: "natur", name: "Натур салбар", address: "БЗД, Натур оффис", lat: 47.9130, lng: 106.9400 },
+    { id: "yarmag", name: "Яармаг салбар", address: "ХУД, Яармаг", lat: 47.8900, lng: 106.9100 },
+    { id: "gem-mall", name: "Gem mall салбар - 25-р эмийн сан", address: "СХД, Gem Mall", lat: 47.9350, lng: 106.8900 },
+    { id: "tusgal", name: "Тусгал салбар - Тэнгис кино театрын хойно", address: "БГД, Тусгал", lat: 47.9080, lng: 106.8750 }
+];
+
+export const gradeCategories = {
+    'бага анги': [3, 4, 5],
+    'дунд анги': [6, 7],
+    'ахлах анги': [8, 9]
+};
+
+export const studentAchievements = [
+    { name: "А. Тэмүүжин", grade: "7-р анги", achievement: "Scratch тоглоом хөгжүүлэлтийн тэмцээнд 1-р байр", icon: "🏆", color: "#FEC42C" },
+    { name: "Б. Номин-Эрдэнэ", grade: "9-р анги", achievement: "Олон улсын роботикийн олимпиадад оролцсон", icon: "🤖", color: "#00A3E0" },
+    { name: "Д. Ариунзаяа", grade: "5-р анги", achievement: "Хамгийн бүтээлч програмчлалын төсөл шагнал", icon: "🎨", color: "#58B47C" },
+    { name: "Г. Бат-Эрдэнэ", grade: "8-р анги", achievement: "Python тэмцээнд алтан медаль", icon: "🥇", color: "#F26522" },
+    { name: "Э. Сарнай", grade: "6-р анги", achievement: "Arduino робот бүтээх уралдаанд шилдэг төсөл", icon: "⚡", color: "#9B59B6" },
+    { name: "М. Ганзориг", grade: "4-р анги", achievement: "Scratch анимэйшн уралдаанд тусгай шагнал", icon: "🌟", color: "#E74C3C" }
+];
+
+export const partnerSchools = [
+    { id: 1, name: "Сургууль №1" }, { id: 2, name: "Сургууль №2" }, { id: 3, name: "Сургууль №3" },
+    { id: 4, name: "Сургууль №4" }, { id: 5, name: "Сургууль №5" }, { id: 6, name: "Сургууль №6" },
+    { id: 7, name: "Сургууль №7" }, { id: 8, name: "Сургууль №8" }, { id: 9, name: "Сургууль №9" },
+    { id: 10, name: "Сургууль №10" }, { id: 11, name: "Сургууль №11" }, { id: 12, name: "Сургууль №12" },
+    { id: 13, name: "Сургууль №13" }, { id: 14, name: "Сургууль №14" }, { id: 15, name: "Сургууль №15" }
+];
+
+export const aboutHistory = [
+    { year: '2015', title: 'TEE байгуулагдсан', desc: 'The Essential Engineering Education Монголд үүсгэн байгуулагдсан.', icon: '🚀' },
+    { year: '2017', title: 'Австралийн хөтөлбөр', desc: 'Австралийн дижитал технологийн хөтөлбөрийг Монголд нэвтрүүлсэн.', icon: '🇦🇺' },
+    { year: '2019', title: 'Зусланы хөтөлбөр', desc: 'Scratch Pixels, Zero 2 Hero, Electrikid зусланы хөтөлбөрүүд эхэлсэн.', icon: '🏕' },
+    { year: '2021', title: 'Онлайн сургалт', desc: 'Үнэгүй онлайн хичээлүүдийг хүн бүхэнд нээлттэй болгосон.', icon: '💻' },
+    { year: '2023', title: '1000+ сурагч', desc: '1000 гаруй сурагч суралцсан, 30+ багш ажилладаг болсон.', icon: '🎓' },
+    { year: '2025', title: 'Шинэ кампус', desc: 'Gem Castle 15 давхарт шинэ сургалтын кампус нээгдсэн.', icon: '🏢' }
+];
+
+export const faqChoices = [
+    { label: "📚 Хөтөлбөрийн тухай", question: "хөтөлбөр", answer: "TEE нь 3-9 дүгээр ангийн сурагчдад зориулсан дижитал технологийн хөтөлбөртэй. Бага анги (3-5), дунд анги (6-7), ахлах анги (8-9) гэсэн 3 түвшинтэй." },
+    { label: "📝 Бүртгүүлэх", question: "бүртгэл", answer: "Бүртгүүлэхийн тулд 'Бүртгүүлэх' товчийг дарж, маягтыг бөглөнө үү. Мөн +976 90806161 руу залгаж болно." },
+    { label: "💰 Сургалтын төлбөр", question: "үнэ", answer: "Зусланы сургалт ₮850,000. Богино хугацааны курсууд ₮250,000-₮350,000. Үнэгүй онлайн хичээлүүд бас бий!" },
+    { label: "👨‍🏫 Багш нарын тухай", question: "багш", answer: "TEE-д 30+ мэргэжлийн багш ажилладаг. Бүгд инженерчлэлийн чиглэлээр мэргэшсэн." },
+    { label: "📍 Байршил, хаяг", question: "хаяг", answer: "Бид 5 салбартай: Gem Castle, Натур, Яармаг, Gem Mall, Тусгал. Утас: +976 90806161" },
+    { label: "🕐 Цагийн хуваарь", question: "цаг", answer: "Ажлын цаг: Даваа-Баасан 10:00-17:30. Хичээлийн хуваарийг салбар тус бүрээс лавлана уу." }
 ];
 
 export const chatResponses = {
     "хөтөлбөр": "TEE нь 3-9 дүгээр ангийн сурагчдад зориулсан дижитал технологийн хөтөлбөртэй. Мөн амралтын зуслан (Scratch Pixels, Zero 2 Hero, Electrikid) болон богино хугацааны сургалтууд байдаг. Дэлгэрэнгүйг 'Хөтөлбөр' хуудаснаас харна уу!",
-    "бүртгэл": "Бүртгүүлэхийн тулд 'Холбоо барих' хуудас дээрх маягтыг бөглөнө үү эсвэл +976 90806161 дугаарт залгана уу. Мөн Google Form-оор бүртгүүлэх боломжтой.",
-    "багш": "TEE-д 30+ мэргэжлийн багш ажилладаг. Захирал Б. Билгүүн тэргүүтэй инженер багш, удирдагч багш нар сурагчдыг хөтлөн чиглүүлдэг. 'Багш нар' хуудаснаас дэлгэрэнгүй мэдээллийг харна уу!",
-    "хаяг": "Бидний хаяг: СБД, 6-р хороо, СУИС-ийн урд Gem Castle 15 давхарт 1501 тоот. Утас: +976 90806161. Ажлын цаг: 10:00 - 17:30",
-    "үнэ": "Амралтын зусланы сургалт ₮850,000. Богино хугацааны курсууд ₮250,000-₮350,000. Мөн HTML, CSS, JavaScript-ийн үнэгүй онлайн хичээлүүд байдаг!",
+    "бүртгэл": "Бүртгүүлэхийн тулд 'Бүртгүүлэх' товчийг дарна уу эсвэл +976 90806161 дугаарт залгана уу.",
+    "багш": "TEE-д 30+ мэргэжлийн багш ажилладаг. Захирал Б. Билгүүн тэргүүтэй инженер багш, удирдагч багш нар сурагчдыг хөтлөн чиглүүлдэг.",
+    "хаяг": "Бид 5 салбартай: Gem Castle (СУИС-ийн урд), Натур, Яармаг, Gem Mall, Тусгал. Утас: +976 90806161. Ажлын цаг: 10:00-17:30",
+    "үнэ": "Амралтын зусланы сургалт ₮850,000. Богино хугацааны курсууд ₮250,000-₮350,000. Мөн үнэгүй онлайн хичээлүүд бий!",
+    "цаг": "Ажлын цаг: Даваа-Баасан 10:00-17:30. Хичээлийн хуваарийг салбар тус бүрээс лавлана уу.",
     "default": "Баярлалаа! Би TEE Education-ийн AI туслах юм. Хөтөлбөр, бүртгэл, багш нар, үнэ, хаяг зэрэг мэдээллийг надаас асуугаарай!"
 };
 
@@ -710,4 +773,19 @@ export function getArticleBySlug(slug) {
 
 export function formatPrice(price) {
     return new Intl.NumberFormat('mn-MN').format(price);
+}
+
+export function getGradeRoadmap(grade) {
+    const g = parseInt(grade);
+    if (g >= 3 && g <= 5) {
+        const needed = [];
+        for (let i = 3; i <= g; i++) needed.push(i);
+        return { group: 'бага анги', startGrade: 3, grades: needed, programs: programs.filter(p => needed.includes(p.grade)) };
+    }
+    if (g >= 6) {
+        const needed = [];
+        for (let i = 6; i <= Math.min(g, 9); i++) needed.push(i);
+        return { group: 'дунд/ахлах анги', startGrade: 6, grades: needed, programs: programs.filter(p => needed.includes(p.grade)) };
+    }
+    return null;
 }

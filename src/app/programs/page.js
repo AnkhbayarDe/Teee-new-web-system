@@ -1,80 +1,85 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { programs, teachers } from '@/lib/data';
+import { programs, gradeCategories } from '@/lib/data';
+
+const technologies = [
+    { name: 'Scratch', icon: '🧩' }, { name: 'HTML/CSS', icon: '🌐' },
+    { name: 'JavaScript', icon: '⚡' }, { name: 'Python', icon: '🐍' },
+    { name: 'Arduino', icon: '🤖' }, { name: 'Unity', icon: '🎮' },
+    { name: 'Figma', icon: '🎨' }, { name: 'Micro:bit', icon: '📟' }
+];
+
+const programImages = {
+    'grade-3': '/images/scratch.png',
+    'grade-4': '/images/scratch.png',
+    'grade-5': '/images/python.png',
+    'grade-6': '/images/robotics.png',
+    'grade-7': '/images/web-design.png',
+    'grade-8': '/images/python.png',
+    'grade-9': '/images/cyber-security.png',
+};
 
 export default function ProgramsPage() {
     const [filter, setFilter] = useState('all');
 
-    const filtered = filter === 'all' ? programs : programs.filter(p => p.level === filter);
-    const levels = ['all', ...new Set(programs.map(p => p.level))];
-    const levelLabels = { all: 'Бүгд', 'Анхан шат': 'Анхан шат', 'Суурь шат': 'Суурь шат', 'Дунд шат': 'Дунд шат', 'Ахисан шат': 'Ахисан шат' };
+    const filtered = filter === 'all'
+        ? programs
+        : programs.filter(p => gradeCategories[filter]?.includes(p.grade));
 
     return (
         <>
-            <div className="page-header">
-                <h1>Үндсэн Хөтөлбөрүүд</h1>
-                <p>3-9 дүгээр ангийн сурагчдад зориулсан Австралийн дижитал технологийн хөтөлбөр</p>
-            </div>
+            <section className="page-header">
+                <div className="container">
+                    <h1 className="page-title">Үндсэн <span className="text-gradient">Хөтөлбөрүүд</span></h1>
+                    <p className="page-subtitle">3-9 дүгээр ангийн сурагчдад зориулсан</p>
+                </div>
+            </section>
 
             <section className="section">
                 <div className="container">
                     <div className="filter-bar">
-                        {levels.map(l => (
-                            <button key={l} className={`filter-btn ${filter === l ? 'active' : ''}`} onClick={() => setFilter(l)}>
-                                {levelLabels[l] || l}
+                        <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>Бүгд</button>
+                        {Object.keys(gradeCategories).map(cat => (
+                            <button key={cat} className={`filter-btn ${filter === cat ? 'active' : ''}`} onClick={() => setFilter(cat)}>
+                                {cat.charAt(0).toUpperCase() + cat.slice(1)}
                             </button>
                         ))}
                     </div>
 
                     <div className="grid-3">
-                        {filtered.map((prog) => {
-                            const teacher = teachers.find(t => t.id === prog.teacherId);
-                            return (
-                                <Link href={`/programs/${prog.id}`} key={prog.id}>
-                                    <div className="program-card">
-                                        <div className="program-card-header">
-                                            <div className="program-card-grade" style={{ background: prog.color }}>{prog.grade}</div>
-                                            <h3 className="program-card-title">{prog.title}</h3>
-                                            <p className="program-card-desc">{prog.description}</p>
-                                        </div>
-                                        <div className="program-card-meta">
-                                            <span className="program-card-meta-item">📅 {prog.duration}</span>
-                                            <span className="program-card-meta-item">🎯 {prog.level}</span>
-                                            <span className="program-card-meta-item">👤 {prog.ageRange}</span>
-                                        </div>
-                                        <div className="program-card-footer">
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-                                                {teacher && <span style={{ fontSize: '0.8rem', color: 'var(--gray-500)' }}>👨‍🏫 {teacher.name}</span>}
-                                                <span style={{ fontSize: '0.9rem', color: prog.color, fontWeight: 700, fontFamily: 'var(--font-display)' }}>Дэлгэрэнгүй →</span>
-                                            </div>
-                                        </div>
+                        {filtered.map(prog => (
+                            <Link href={`/programs/${prog.id}`} key={prog.id} className="card-link">
+                                <div className="program-card">
+                                    <div className="card-image-wrapper">
+                                        <img src={programImages[prog.id] || '/images/scratch.png'} alt={prog.title} className="card-image" />
+                                        <div className="program-grade-badge">{prog.grade}-р анги</div>
                                     </div>
-                                </Link>
-                            );
-                        })}
+                                    <div className="card-text-body">
+                                        <h3>{prog.title}</h3>
+                                        <p>{prog.description}</p>
+                                        <div className="program-meta">
+                                            <span>⏱ {prog.duration}</span>
+                                            <span>📊 {prog.level}</span>
+                                            <span>👤 {prog.ageRange}</span>
+                                        </div>
+                                        <span className="card-detail-link" style={{ display: 'block', marginTop: '1rem', color: 'var(--tee-orange)', fontWeight: '600' }}>дэлгэрэнгүй...</span>
+                                    </div>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* Tools taught */}
             <section className="section section-alt">
                 <div className="container">
-                    <h2 className="section-title">Ашигладаг <span className="text-gradient">технологиуд</span></h2>
-                    <div className="grid-4" style={{ marginTop: '2rem' }}>
-                        {['Scratch', 'Python', 'JavaScript', 'Arduino', 'HTML/CSS', 'Unity', 'Flutter', 'Figma'].map((tool, i) => (
-                            <div key={i} style={{
-                                background: 'var(--white)',
-                                border: '1px solid var(--gray-100)',
-                                borderRadius: 'var(--radius-lg)',
-                                padding: '1.5rem',
-                                textAlign: 'center',
-                                transition: 'var(--transition)',
-                            }}>
-                                <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
-                                    {['🎮', '🐍', '⚡', '🤖', '🌐', '🎯', '📱', '🎨'][i]}
-                                </div>
-                                <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{tool}</span>
+                    <h2 className="section-title">Ашигладаг <span className="text-gradient">Технологиуд</span></h2>
+                    <div className="tech-grid">
+                        {technologies.map((t, i) => (
+                            <div key={i} className="tech-item">
+                                <span className="tech-icon">{t.icon}</span>
+                                <span>{t.name}</span>
                             </div>
                         ))}
                     </div>

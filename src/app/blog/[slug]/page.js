@@ -1,86 +1,91 @@
 import Link from 'next/link';
-import { articles } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { articles, getArticleBySlug } from '@/lib/data';
 
-export function generateStaticParams() {
+const categoryColors = {
+    'Програмчлал': '#3498DB', 'Роботик': '#E74C3C', 'Кибер аюулгүй байдал': '#2C3E50',
+    'AI': '#9B59B6', 'Робот': '#F26522', 'Тоглоом хөгжүүлэлт': '#58B47C'
+};
+
+const categoryImages = {
+    'Програмчлал': '/images/python.png',
+    'Роботик': '/images/robotics.png',
+    'Робот': '/images/robotics.png',
+    'Кибер аюулгүй байдал': '/images/cyber-security.png',
+    'AI': '/images/ai.png',
+    'Тоглоом хөгжүүлэлт': '/images/scratch.png',
+};
+
+export async function generateStaticParams() {
     return articles.map(a => ({ slug: a.slug }));
 }
 
-export default async function ArticleDetail({ params }) {
+export default async function ArticlePage({ params }) {
     const { slug } = await params;
-    const article = articles.find(a => a.slug === slug);
-    if (!article) notFound();
+    const article = getArticleBySlug(slug);
+    if (!article) return <div className="container section"><h1>Нийтлэл олдсонгүй</h1></div>;
 
-    const relatedArticles = articles.filter(a => a.id !== article.id).slice(0, 3);
+    const related = articles.filter(a => a.slug !== slug && a.category === article.category).slice(0, 3);
 
     return (
         <>
-            <div className="page-header" style={{ paddingBottom: '40px' }}>
-                <div className="container">
-                    <div className="detail-breadcrumb">
-                        <Link href="/">Нүүр</Link> / <Link href="/blog">Нийтлэл</Link> / <span style={{ color: 'var(--tee-yellow)' }}>{article.title}</span>
-                    </div>
-                    <span className="article-card-category" style={{ marginBottom: '1rem', display: 'inline-block' }}>
-                        {article.category}
-                    </span>
-                    <h1>{article.title}</h1>
-                    <p style={{ marginTop: '1rem' }}>
-                        {article.author} • {article.publishedAt} • {article.readingTime} уншлага
-                    </p>
-                </div>
-            </div>
-
-            <section className="section">
+            <section className="section" style={{ paddingTop: '120px' }}>
                 <div className="container" style={{ maxWidth: '800px' }}>
-                    <div className="detail-content" dangerouslySetInnerHTML={{ __html: article.content }} />
+                    {/* Breadcrumb */}
+                    <nav className="breadcrumb" style={{ marginBottom: '2rem' }}>
+                        <Link href="/">Нүүр</Link>
+                        <span>/</span>
+                        <Link href="/blog">Нийтлэл</Link>
+                        <span>/</span>
+                        <span>{article.title}</span>
+                    </nav>
 
-                    <div style={{ marginTop: '3rem', padding: '1.5rem', background: 'var(--gray-50)', borderRadius: 'var(--radius-lg)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                        <div style={{
-                            width: 48,
-                            height: 48,
-                            borderRadius: '50%',
-                            background: 'var(--tee-blue)',
-                            color: 'white',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontWeight: 700,
-                            fontSize: '1.2rem',
-                            flexShrink: 0
-                        }}>
-                            {article.author.charAt(0)}
-                        </div>
+                    <Link href="/blog" className="btn btn-outline btn-sm" style={{ marginBottom: '1.5rem', display: 'inline-block' }}>← Буцах</Link>
+
+                    {/* Author profile */}
+                    <div className="article-author-profile">
+                        <div className="author-avatar">{article.author.charAt(0)}</div>
                         <div>
-                            <p style={{ fontWeight: 700, fontSize: '0.95rem' }}>{article.author}</p>
-                            <p style={{ fontSize: '0.8rem', color: 'var(--gray-500)' }}>TEE Education</p>
+                            <strong>{article.author}</strong>
+                            <p>{article.publishedAt} · {article.readingTime}</p>
                         </div>
                     </div>
+
+                    <h1 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>{article.title}</h1>
+
+                    <div className="article-body" dangerouslySetInnerHTML={{ __html: article.content }} />
                 </div>
             </section>
 
-            {/* Related */}
-            <section className="section section-alt">
-                <div className="container">
-                    <h2 className="section-title">Холбоотой <span className="text-gradient">нийтлэлүүд</span></h2>
-                    <div className="grid-3">
-                        {relatedArticles.map((a) => (
-                            <Link href={`/blog/${a.slug}`} key={a.id}>
-                                <div className="article-card">
-                                    <div className="article-card-body">
-                                        <span className="article-card-category">{a.category}</span>
-                                        <h3 className="article-card-title">{a.title}</h3>
-                                        <p className="article-card-excerpt">{a.excerpt}</p>
-                                        <div className="article-card-footer">
-                                            <span>{a.author}</span>
-                                            <span>{a.publishedAt}</span>
+            {/* Related articles */}
+            {related.length > 0 && (
+                <section className="section section-alt">
+                    <div className="container">
+                        <h2 className="section-title">Холбоотой <span className="text-gradient">нийтлэлүүд</span></h2>
+                        <div className="grid-3">
+                            {related.map(a => (
+                                <Link href={`/blog/${a.slug}`} key={a.slug || a.id} className="card-link">
+                                    <div className="article-card">
+                                        <div className="card-image-wrapper">
+                                            <img src={categoryImages[a.category] || '/images/web-design.png'} alt={a.title} className="card-image" />
+                                            <span className="card-image-badge" style={{ background: categoryColors[a.category] || '#666' }}>
+                                                {a.category}
+                                            </span>
+                                        </div>
+                                        <div className="card-text-body">
+                                            <h3 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{a.title}</h3>
+                                            <p style={{ fontSize: '0.85rem', marginBottom: '1rem', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{a.excerpt}</p>
+                                            <div className="article-footer" style={{ borderTop: '1px solid var(--color-border)', paddingTop: '0.75rem', marginTop: 'auto' }}>
+                                                <span style={{ fontSize: '0.75rem' }}>📅 {a.publishedAt}</span>
+                                                <span style={{ fontSize: '0.75rem' }}>📖 {a.readingTime}</span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </Link>
-                        ))}
+                                </Link>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
         </>
     );
 }
